@@ -26,9 +26,9 @@
           wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => '', 'fallback_cb' => false ) );
       } else {
           $links = array(
-              array( is_front_page() ? '#home' : home_url( '/' ), __( 'Home', 'uncrown-portfolio' ), 'nav-home' ),
+              array( is_front_page() ? '#home' : home_url( '/#home' ), __( 'Home', 'uncrown-portfolio' ), 'nav-home' ),
               array( home_url( '/#team' ), __( 'Team', 'uncrown-portfolio' ), '' ),
-              array( home_url( '/#process' ), __( 'Process', 'uncrown-portfolio' ), '' ),
+              array( home_url( '/#about' ), __( 'About us', 'uncrown-portfolio' ), '' ),
               array( home_url( '/#work' ), __( 'Work', 'uncrown-portfolio' ), '' ),
               array( ctp_get_contact_page_url(), __( 'Say hello', 'uncrown-portfolio' ), 'nav-cta' ),
           );

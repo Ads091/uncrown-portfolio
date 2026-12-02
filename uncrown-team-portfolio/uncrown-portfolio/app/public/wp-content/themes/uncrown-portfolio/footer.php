@@ -9,7 +9,7 @@
       <nav class="footer-links" aria-label="<?php esc_attr_e( 'Footer navigation', 'uncrown-portfolio' ); ?>">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'uncrown-portfolio' ); ?></a>
         <a href="<?php echo esc_url( home_url( '/#team' ) ); ?>"><?php esc_html_e( 'Team', 'uncrown-portfolio' ); ?></a>
-        <a href="<?php echo esc_url( home_url( '/#process' ) ); ?>"><?php esc_html_e( 'Process', 'uncrown-portfolio' ); ?></a>
+        <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>"><?php esc_html_e( 'About us', 'uncrown-portfolio' ); ?></a>
         <a href="<?php echo esc_url( get_post_type_archive_link( 'ctp_project' ) ); ?>"><?php esc_html_e( 'All projects', 'uncrown-portfolio' ); ?></a>
         <a href="<?php echo esc_url( ctp_get_contact_page_url() ); ?>"><?php esc_html_e( 'Contact', 'uncrown-portfolio' ); ?></a>
       </nav>

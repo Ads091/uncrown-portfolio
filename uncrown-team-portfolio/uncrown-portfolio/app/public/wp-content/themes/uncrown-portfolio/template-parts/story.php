@@ -5,7 +5,7 @@ $hero_media = ctp_hero_video();
 $custom_video = ( $hero_media && $hero_media['video'] && absint( ctp_get_option( 'ctp_hero_video', 0 ) ) ) ? $hero_media['video'] : '';
 $steps = count( $chapters ) + 1;
 ?>
-<section class="story" id="home" data-story style="--steps:<?php echo (int) $steps; ?>" aria-label="<?php esc_attr_e( 'Introduction', 'uncrown-portfolio' ); ?>">
+<section class="story" id="home" data-story<?php echo ctp_get_option( 'ctp_story_autoplay', true ) ? ' data-autoplay' : ''; ?> style="--steps:<?php echo (int) $steps; ?>" aria-label="<?php esc_attr_e( 'Introduction', 'uncrown-portfolio' ); ?>">
   <div class="story-sticky">
     <div class="story-scenes" aria-hidden="true">
       <img class="story-poster" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/story-poster.jpg' ) ); ?>" alt="" fetchpriority="high" decoding="async" width="1600" height="900">
@@ -41,7 +41,8 @@ $steps = count( $chapters ) + 1;
       </div>
     </div>
 
-    <a class="story-cue" href="#readout" data-story-cue><span class="scroll-cue-line" aria-hidden="true"></span><?php esc_html_e( 'Scroll to enter', 'uncrown-portfolio' ); ?></a>
+    <a class="story-cue" href="#readout" data-story-cue><span class="scroll-cue-line" aria-hidden="true"></span><?php esc_html_e( 'Scroll to explore', 'uncrown-portfolio' ); ?></a>
+    <button type="button" class="story-play" data-story-play aria-pressed="false" data-label-play="<?php esc_attr_e( 'Play intro', 'uncrown-portfolio' ); ?>" data-label-pause="<?php esc_attr_e( 'Pause', 'uncrown-portfolio' ); ?>" data-label-replay="<?php esc_attr_e( 'Replay intro', 'uncrown-portfolio' ); ?>" hidden><span class="story-play-icon" aria-hidden="true"></span><span data-play-label><?php esc_html_e( 'Play intro', 'uncrown-portfolio' ); ?></span></button>
     <a class="story-skip" href="#home" data-story-skip><?php esc_html_e( 'Skip intro', 'uncrown-portfolio' ); ?> <span aria-hidden="true">↓</span></a>
   </div>
 </section>

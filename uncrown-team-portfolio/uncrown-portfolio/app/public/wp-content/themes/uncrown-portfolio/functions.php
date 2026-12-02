@@ -2,7 +2,7 @@
 /** Theme functions for Uncrown Portfolio. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CTP_VERSION', '1.5.0' );
+define( 'CTP_VERSION', '1.8.0' );
 
 function ctp_theme_setup() {
     load_theme_textdomain( 'uncrown-portfolio', get_template_directory() . '/languages' );
@@ -112,13 +112,18 @@ function ctp_customize_register( $wp_customize ) {
         'ctp_eyebrow' => array( 'label' => 'Hero label (leave empty to show the team name)', 'default' => '' ),
         'ctp_hero_title' => array( 'label' => 'Hero headline', 'default' => 'Earn every crown.' ),
         'ctp_hero_description' => array( 'label' => 'Hero description', 'default' => 'We are Uncrown, a capstone team that treats every title as something to earn. Meet the people, see the process and explore the work.' ),
+        'ctp_about_title' => array( 'label' => 'About us headline', 'default' => 'No titles. Only the work.' ),
+        'ctp_about_text' => array( 'label' => 'About us text', 'default' => 'Uncrown is a team of BSIT students who build systems for real people: a hardware store, a campus election and a barangay. We do not lean on titles. We earn trust by listening first and shipping work that holds up.', 'type' => 'textarea' ),
+        'ctp_about_mission' => array( 'label' => 'Mission (leave empty to hide)', 'default' => 'Build software that solves a real problem for the people who use it every day.', 'type' => 'textarea' ),
+        'ctp_about_vision' => array( 'label' => 'Vision (leave empty to hide)', 'default' => 'Be the team people trust to turn a messy process into a system that simply works.', 'type' => 'textarea' ),
+        'ctp_about_values' => array( 'label' => 'Values (leave empty to hide)', 'default' => 'Listen first. Keep it simple. Test with real users. Finish what we start.', 'type' => 'textarea' ),
         'ctp_project_title' => array( 'label' => 'Work section headline', 'default' => 'Things we have made.' ),
-        'ctp_project_description' => array( 'label' => 'Work section description', 'default' => 'Projects, prototypes and research from our capstone journey. Scroll through, or filter by type.' ),
+        'ctp_project_description' => array( 'label' => 'Work section description', 'default' => 'Every system we built, from the first screen to the finished product. Keep scrolling.' ),
         'ctp_contact_email' => array( 'label' => 'Contact email', 'default' => get_option( 'admin_email' ) ),
     );
     foreach ( $settings as $id => $args ) {
-        $wp_customize->add_setting( $id, array( 'default' => $args['default'], 'sanitize_callback' => ( 'ctp_contact_email' === $id ) ? 'sanitize_email' : 'sanitize_text_field' ) );
-        $wp_customize->add_control( $id, array( 'label' => $args['label'], 'section' => 'ctp_homepage', 'type' => ( 'ctp_contact_email' === $id ) ? 'email' : 'text', 'description' => ( 'ctp_contact_email' === $id ) ? __( 'Team inbox for contact form inquiries. Individual member addresses are managed under Team Members.', 'uncrown-portfolio' ) : '' ) );
+        $wp_customize->add_setting( $id, array( 'default' => $args['default'], 'sanitize_callback' => ( 'ctp_contact_email' === $id ) ? 'sanitize_email' : ( isset( $args['type'] ) && 'textarea' === $args['type'] ? 'sanitize_textarea_field' : 'sanitize_text_field' ) ) );
+        $wp_customize->add_control( $id, array( 'label' => $args['label'], 'section' => 'ctp_homepage', 'type' => ( 'ctp_contact_email' === $id ) ? 'email' : ( isset( $args['type'] ) ? $args['type'] : 'text' ), 'description' => ( 'ctp_contact_email' === $id ) ? __( 'Team inbox for contact form inquiries. Individual member addresses are managed under Team Members.', 'uncrown-portfolio' ) : '' ) );
     }
 
     // Cinematic hero background video.
@@ -143,6 +148,8 @@ function ctp_customize_register( $wp_customize ) {
         $wp_customize->add_setting( 'ctp_social_' . $key, array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
         $wp_customize->add_control( 'ctp_social_' . $key, array( 'label' => $net['label'], 'section' => 'ctp_social', 'type' => 'url', 'input_attrs' => array( 'placeholder' => $net['placeholder'] ) ) );
     }
+    $wp_customize->add_setting( 'ctp_story_autoplay', array( 'default' => true, 'sanitize_callback' => 'rest_sanitize_boolean' ) );
+    $wp_customize->add_control( 'ctp_story_autoplay', array( 'label' => __( 'Play the intro when the homepage opens (scenes 1–6 play on their own, then stop on the final scene). Untick to always open on the final scene.', 'uncrown-portfolio' ), 'section' => 'ctp_homepage', 'type' => 'checkbox' ) );
     $wp_customize->add_setting( 'ctp_story_off', array( 'default' => false, 'sanitize_callback' => 'rest_sanitize_boolean' ) );
     $wp_customize->add_control( 'ctp_story_off', array( 'label' => __( 'Turn off the cinematic scroll intro (show the simple hero instead)', 'uncrown-portfolio' ), 'section' => 'ctp_homepage', 'type' => 'checkbox' ) );
     foreach ( ctp_story_chapters( true ) as $n => $chapter ) {
@@ -918,3 +925,16 @@ function ctp_import_team_profiles() {
     exit;
 }
 add_action( 'admin_post_ctp_import_team_profiles', 'ctp_import_team_profiles' );
+
+/**
+ * Rebuild WordPress's address list (permalinks) after the theme is activated or updated, so member
+ * and project pages (/team-member/…, /projects/…) open instead of showing the 404 page.
+ */
+function ctp_maybe_flush_rewrites() {
+    if ( get_option( 'ctp_rewrite_version' ) !== CTP_VERSION ) {
+        flush_rewrite_rules( false );
+        update_option( 'ctp_rewrite_version', CTP_VERSION );
+    }
+}
+add_action( 'init', 'ctp_maybe_flush_rewrites', 99 );
+add_action( 'after_switch_theme', function () { delete_option( 'ctp_rewrite_version' ); } );

@@ -97,10 +97,36 @@ $steps = array(
     </div>
   </section>
 
-  <section class="section process" id="process" data-process>
+  <section class="section about process" id="about" data-process>
+    <span id="process" class="anchor-alias" aria-hidden="true"></span>
     <div class="container">
-      <header class="section-head" data-reveal>
-        <p class="section-label"><?php esc_html_e( 'Process', 'uncrown-portfolio' ); ?></p>
+      <div class="about-intro">
+        <header class="section-head" data-reveal>
+          <p class="section-label"><?php esc_html_e( 'About us', 'uncrown-portfolio' ); ?></p>
+          <h2><?php echo esc_html( ctp_get_option( 'ctp_about_title', 'No titles. Only the work.' ) ); ?></h2>
+        </header>
+        <div class="about-copy" data-reveal>
+          <p class="about-lead"><?php echo esc_html( ctp_get_option( 'ctp_about_text', 'Uncrown is a team of BSIT students who build systems for real people: a hardware store, a campus election and a barangay. We do not lean on titles. We earn trust by listening first and shipping work that holds up.' ) ); ?></p>
+        </div>
+      </div>
+      <div class="about-cards">
+        <?php
+        $about_cards = array(
+            array( __( 'Mission', 'uncrown-portfolio' ), ctp_get_option( 'ctp_about_mission', 'Build software that solves a real problem for the people who use it every day.' ) ),
+            array( __( 'Vision', 'uncrown-portfolio' ), ctp_get_option( 'ctp_about_vision', 'Be the team people trust to turn a messy process into a system that simply works.' ) ),
+            array( __( 'Values', 'uncrown-portfolio' ), ctp_get_option( 'ctp_about_values', 'Listen first. Keep it simple. Test with real users. Finish what we start.' ) ),
+        );
+        foreach ( $about_cards as $n => $card ) : if ( '' === trim( (string) $card[1] ) ) { continue; } ?>
+          <article class="about-card" data-reveal style="--d:<?php echo (int) $n; ?>">
+            <span class="about-card-num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $n + 1 ) ); ?></span>
+            <h3><?php echo esc_html( $card[0] ); ?></h3>
+            <p><?php echo esc_html( $card[1] ); ?></p>
+          </article>
+        <?php endforeach; ?>
+      </div>
+
+      <header class="section-head about-process-head" data-reveal>
+        <p class="section-label"><?php esc_html_e( 'How we work', 'uncrown-portfolio' ); ?></p>
         <h2><?php esc_html_e( 'How a project moves through the team.', 'uncrown-portfolio' ); ?></h2>
       </header>
       <div class="process-wrap">
@@ -123,22 +149,15 @@ $steps = array(
       <header class="section-head" data-reveal>
         <p class="section-label"><?php esc_html_e( 'Work', 'uncrown-portfolio' ); ?></p>
         <h2><?php echo esc_html( ctp_get_option( 'ctp_project_title', 'Things we have made.' ) ); ?></h2>
-        <p class="section-text"><?php echo esc_html( ctp_get_option( 'ctp_project_description', 'Projects, prototypes and research from our capstone journey. Scroll through, or filter by type.' ) ); ?></p>
+        <p class="section-text"><?php echo esc_html( ctp_get_option( 'ctp_project_description', 'Every system we built, from the first screen to the finished product. Keep scrolling.' ) ); ?></p>
       </header>
-      <?php if ( $projects->have_posts() ) : ?>
-        <div class="work-toolbar" data-reveal>
-          <div class="project-filters" role="group" aria-label="<?php esc_attr_e( 'Filter projects by category', 'uncrown-portfolio' ); ?>"><button class="project-filter is-active" type="button" data-filter="all" aria-pressed="true"><?php esc_html_e( 'All', 'uncrown-portfolio' ); ?></button><?php if ( ! is_wp_error( $project_categories ) && $project_categories ) : foreach ( $project_categories as $category ) : ?><button class="project-filter" type="button" data-filter="<?php echo esc_attr( $category->slug ); ?>" aria-pressed="false"><?php echo esc_html( $category->name ); ?></button><?php endforeach; endif; ?></div>
-          <a class="text-link" href="<?php echo esc_url( get_post_type_archive_link( 'ctp_project' ) ); ?>"><?php esc_html_e( 'All projects', 'uncrown-portfolio' ); ?> <span aria-hidden="true">→</span></a>
-        </div>
-      <?php endif; ?>
     </div>
     <?php if ( $projects->have_posts() ) : ?>
-      <div class="work-pin" data-work-pin>
-        <div class="work-sticky">
-          <div class="work-track" data-work-track>
-            <?php while ( $projects->have_posts() ) : $projects->the_post(); get_template_part( 'template-parts/project-card', null, array( 'index' => $projects->current_post + 1 ) ); endwhile; wp_reset_postdata(); ?>
-          </div>
-        </div>
+      <div class="chapters">
+        <?php while ( $projects->have_posts() ) : $projects->the_post(); get_template_part( 'template-parts/project-chapter', null, array( 'index' => $projects->current_post + 1, 'total' => $projects->post_count ) ); endwhile; wp_reset_postdata(); ?>
+      </div>
+      <div class="container work-more" data-reveal>
+        <a class="button button-ghost" href="<?php echo esc_url( get_post_type_archive_link( 'ctp_project' ) ); ?>"><?php esc_html_e( 'See all projects', 'uncrown-portfolio' ); ?> <span aria-hidden="true">→</span></a>
       </div>
     <?php else : ?>
       <div class="container"><div class="empty-state" data-reveal><h3><?php esc_html_e( 'No projects published yet.', 'uncrown-portfolio' ); ?></h3><p><?php esc_html_e( 'Publish work under Projects in your WordPress dashboard and it will appear here.', 'uncrown-portfolio' ); ?></p></div></div>

@@ -248,11 +248,8 @@
     var cur = 0, target = 0, lastTarget = 0, velocity = 0, warp = 0, storyVisible = true, storyRaf = 0;
     var px = 0, py = 0, tpx = 0, tpy = 0;
     function smooth(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
-    function readTarget() {
-      var r = story.getBoundingClientRect();
-      var total = story.offsetHeight - window.innerHeight;
-      target = total > 0 ? clamp(-r.top / total, 0, 1) : 0;
-    }
+    // The intro is a film on one screen: `target` is driven by the player below, not by scrolling.
+    function readTarget() {}
 
     /* Particle warp field (2D canvas, projected 3D points). */
     var pctx = pCanvas && pCanvas.getContext('2d');
@@ -330,8 +327,7 @@
       if (counter) counter.textContent = (k + 1 < 10 ? '0' : '') + (k + 1);
       story.classList.toggle('at-final', k === last);
       if (rail) rail.style.transform = 'scaleY(' + cur.toFixed(4) + ')';
-      var startFade = clamp(1 - cur * 25, 0, 1).toFixed(3);
-      if (cue) cue.style.opacity = startFade;
+      if (cue) cue.style.opacity = clamp((cur - 0.94) * 16, 0, 1).toFixed(3);
       if (skip) skip.style.opacity = cur > 0.92 ? '0' : '1';
       drawParticles(dt);
     }
@@ -363,6 +359,90 @@
     }
     document.addEventListener('visibilitychange', function () { storyVisible = !document.hidden; startStory(); });
     startStory();
+
+    /* Player: the intro plays scenes 1 → 6 by itself on one screen, holding on each headline, and
+       ends on the final scene. Home, Skip intro, a hash link or scrolling away all land on scene 6. */
+    var playBtn = story.querySelector('[data-story-play]');
+    var GLIDE = 1.5, HOLD = 2.3;
+    var span = steps - 0.35;
+    var playing = false, apRaf = 0, apLast = 0, phase = 'hold', phaseT = 0, segFrom = 0, segTo = 0, nextIdx = 0;
+    function stopAt(i) { return i >= last ? 1 : (i + 0.45) / span; }
+    function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function atEnd() { return target >= 0.999; }
+    function setUi() {
+      story.classList.toggle('is-autoplaying', playing);
+      if (!playBtn) return;
+      var label = playing ? 'data-label-pause' : (atEnd() ? 'data-label-replay' : 'data-label-play');
+      playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      playBtn.querySelector('[data-play-label]').textContent = playBtn.getAttribute(label);
+    }
+    function nextStop() {
+      for (var i = 0; i < steps; i++) { if (stopAt(i) > target + 0.004) return i; }
+      return -1;
+    }
+    function apLoop(now) {
+      var dt = apLast ? Math.min((now - apLast) / 1000, 0.05) : 0.016;
+      apLast = now;
+      apRaf = 0; // cleared every frame so a finished or paused film can always be started again
+      if (!playing) return;
+      phaseT += dt;
+      if (phase === 'hold') {
+        if (phaseT >= HOLD) {
+          nextIdx = nextStop();
+          if (nextIdx < 0) { finish(); return; }
+          phase = 'glide'; phaseT = 0; segFrom = target; segTo = stopAt(nextIdx);
+        }
+      } else {
+        var x = Math.min(1, phaseT / GLIDE);
+        target = segFrom + (segTo - segFrom) * ease(x);
+        if (x >= 1) {
+          if (nextIdx >= last) { finish(); return; }
+          phase = 'hold'; phaseT = 0;
+        }
+      }
+      apRaf = window.requestAnimationFrame(apLoop);
+    }
+    function play(fromStart) {
+      if (apRaf) { window.cancelAnimationFrame(apRaf); apRaf = 0; }
+      if (fromStart || atEnd()) { target = 0; cur = 0; }
+      playing = true; phase = 'hold'; phaseT = fromStart || target < 0.01 ? HOLD - 0.5 : HOLD * 0.4;
+      apLast = 0; setUi(); startStory();
+      apRaf = window.requestAnimationFrame(apLoop);
+    }
+    function pause() { playing = false; setUi(); }
+    function finish() { playing = false; target = 1; setUi(); startStory(); }
+
+    if (playBtn) {
+      playBtn.hidden = false;
+      playBtn.addEventListener('click', function () { if (playing) pause(); else play(atEnd()); });
+    }
+    if (skip) {
+      skip.addEventListener('click', function (e) { e.preventDefault(); finish(); });
+    }
+    // Any link to #home (the Home button, the logo) shows the final scene, never a replay.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href === '#home' || /\/#home$/.test(href) && a.pathname === window.location.pathname) finish();
+    });
+    window.addEventListener('hashchange', function () { if (window.location.hash === '#home') finish(); });
+    // Scrolling past the intro skips to the end, so coming back shows scene 6.
+    window.addEventListener('scroll', function () {
+      if (playing && window.scrollY > story.offsetTop + window.innerHeight * 0.35) finish();
+    }, { passive: true });
+
+    var autoplayOn = story.hasAttribute('data-autoplay');
+    var cameFromLink = !!window.location.hash;
+    var startedLow = window.scrollY > story.offsetTop + 40;
+    if (autoplayOn && !cameFromLink && !startedLow) {
+      target = 0; cur = 0;
+      window.setTimeout(function () { if (!atEnd()) play(true); }, 500);
+    } else {
+      target = 1; cur = 1;
+    }
+    renderStory(0.016);
+    setUi();
   }
 
   /* ---------- Project demo videos on cards: hover to play (mouse), play while in view (touch) ---------- */
@@ -448,22 +528,6 @@
       });
     }, { threshold: 0.2 });
     autoVideos.forEach(function (v) { avObserver.observe(v); });
-  }
-
-  /* Skip intro: jump straight to the last scene (the logo, headline and buttons) without playing the film. */
-  var skipLink = document.querySelector('[data-story-skip]');
-  if (skipLink) {
-    skipLink.addEventListener('click', function (e) {
-      var storyEl = document.querySelector('[data-story]');
-      if (!storyEl || !storyEl.classList.contains('is-live')) return;
-      e.preventDefault();
-      var top = storyEl.getBoundingClientRect().top + window.scrollY;
-      var end = top + storyEl.offsetHeight - window.innerHeight - 2;
-      var html = document.documentElement, prev = html.style.scrollBehavior;
-      html.style.scrollBehavior = 'auto';
-      window.scrollTo(0, end);
-      html.style.scrollBehavior = prev;
-    });
   }
 
   /* ---------- Cinematic hero video (loaded only when motion is welcome) ---------- */
@@ -567,5 +631,90 @@
     }
     document.addEventListener('visibilitychange', function () { visible = !document.hidden; start(); });
     start();
+  });
+
+  /* ---------- Work chapters: each project lands like a short film ---------- */
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('[data-chapter]'));
+  if (chapters.length) {
+    var chapterTick = false;
+    var updateChapters = function () {
+      chapterTick = false;
+      var vh = window.innerHeight;
+      chapters.forEach(function (ch) {
+        var pinEl = ch.querySelector('[data-chapter-pin]');
+        var sticky = pinEl.querySelector('.chapter-sticky');
+        var r = pinEl.getBoundingClientRect();
+        var travel = pinEl.offsetHeight - vh;
+        var p = reduceMotion || travel <= 0 ? 1 : clamp(-r.top / travel, 0, 1);
+        sticky.style.setProperty('--p', p.toFixed(4));
+      });
+    };
+    var requestChapters = function () { if (!chapterTick) { chapterTick = true; window.requestAnimationFrame(updateChapters); } };
+    window.addEventListener('scroll', requestChapters, { passive: true });
+    window.addEventListener('resize', requestChapters);
+    updateChapters();
+
+    // Demo videos only play while on screen.
+    if ('IntersectionObserver' in window) {
+      var chapterVideoObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var v = entry.target;
+          if (entry.isIntersecting && !reduceMotion) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+          else v.pause();
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('[data-chapter-video]').forEach(function (v) { chapterVideoObs.observe(v); });
+    }
+  }
+
+  /* ---------- Screen sliders inside each chapter ---------- */
+  document.querySelectorAll('[data-slider]').forEach(function (slider) {
+    var trackEl = slider.querySelector('[data-slider-track]');
+    var slides = Array.prototype.slice.call(slider.querySelectorAll('[data-slide]'));
+    var prev = slider.querySelector('[data-slider-prev]');
+    var next = slider.querySelector('[data-slider-next]');
+    var count = slider.querySelector('[data-slider-count]');
+    var current = -1, inView = false;
+    var playCurrent = function () {
+      slides.forEach(function (sl, i) {
+        var v = sl.querySelector('[data-slide-video]');
+        if (!v) return;
+        if (i === current && inView && !reduceMotion) {
+          if (!v.getAttribute('src') && v.getAttribute('data-src')) v.src = v.getAttribute('data-src');
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+        } else if (!v.paused) v.pause();
+      });
+    };
+    var setCurrent = function (i) {
+      if (i === current) return;
+      current = i;
+      slides.forEach(function (sl, k) { sl.classList.toggle('is-current', k === i); });
+      if (count) count.textContent = (i + 1) + ' / ' + slides.length;
+      if (prev) prev.disabled = i <= 0;
+      if (next) next.disabled = i >= slides.length - 1;
+      playCurrent();
+    };
+    var nearest = function () {
+      var left = trackEl.scrollLeft, best = 0, bestD = Infinity;
+      slides.forEach(function (sl, i) { var d = Math.abs(sl.offsetLeft - slides[0].offsetLeft - left); if (d < bestD) { bestD = d; best = i; } });
+      return best;
+    };
+    var go = function (i) {
+      i = clamp(i, 0, slides.length - 1);
+      trackEl.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
+      setCurrent(i);
+    };
+    var st = 0;
+    trackEl.addEventListener('scroll', function () { window.clearTimeout(st); st = window.setTimeout(function () { setCurrent(nearest()); }, 90); }, { passive: true });
+    if (prev) prev.addEventListener('click', function () { go(current - 1); });
+    if (next) next.addEventListener('click', function () { go(current + 1); });
+    trackEl.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; playCurrent(); }, { threshold: 0.25 }).observe(trackEl);
+    }
+    setCurrent(0);
   });
 }());
