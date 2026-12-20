@@ -1,0 +1,158 @@
+{
+ "members": [
+  {
+   "title": "Namoc, Christopher Rhey",
+   "order": 1,
+   "role": "Project Manager",
+   "photo": "898290173_1150678330745807_6755272260727444382_n.jpg",
+   "excerpt": "He is responsible for leading and coordinating the team throughout the entire project, from planning and task assignments to progress checks and presentations.",
+   "expertise": "Project Planning: Sets the timeline, milestones and tasks for each phase.\nTeam Coordination: Assigns work and keeps everyone moving toward the same goal.\nProgress Tracking: Monitors deadlines and reports where the project stands.\nRisk Management: Spots problems early and plans how to handle them.\nClient Communication: Presents updates and gathers feedback from stakeholders.",
+   "skills": "Project Planning, Team Coordination, Progress Tracking, Risk Management, Client Communication",
+   "education": "Present | Opol Community College | BS Information Technology",
+   "certs": "Certificate of Presentation | 5C Electrical Supply Integrated Business Management System with Inventory Control, Point of Sale, Bulk Order Processing, and Delivery Management | ITRC ONE: The 1st Information Technology Research Conference, Opol Community College | December 18, 2026",
+   "about": "I am responsible for leading and coordinating the development team, overseeing project progress, and ensuring that every phase of the system is completed according to our objectives."
+  },
+  {
+   "title": "Dumaog, Laurence",
+   "order": 2,
+   "role": "System Analyst",
+   "photo": "Professional-Young-Man-Headshot.png",
+   "excerpt": "He focuses on understanding project requirements and translating user needs into effective system designs, from interviews and diagrams to the database structure.",
+   "expertise": "Requirements Gathering: Interviews users to define what the system needs.\nERD & DFD: Maps data and process flow before coding starts.\nUML Diagrams: Draws use case and class diagrams for the developers.\nMySQL: Designs the tables and relationships that keep data consistent.\nProblem Solving: Finds the right solution before the system is built.",
+   "skills": "Requirements Gathering, ERD & DFD, UML Diagrams, MySQL, Problem Solving",
+   "education": "Present | Opol Community College | BS Information Technology\n2022–2023 | Molugan National High School | Senior High School\n2020–2021 | Molugan National High School | Junior High School\n2016–2017 | Taytay Elementary School | Elementary",
+   "certs": "Certificate of Presentation | 5C Electrical Supply Integrated Business Management System with Inventory Control, Point of Sale, Bulk Order Processing, and Delivery Management | ITRC ONE: The 1st Information Technology Research Conference, Opol Community College | December 18, 2026 | @theme:cert-itrc-dumaog.jpg",
+   "about": "I am a hardworking and responsible person who is willing to learn new skills and gain experience. I can work well with others, follow instructions, and handle tasks with patience. I am always willing to improve my knowledge and abilities."
+  },
+  {
+   "title": "Sumaria, Goven Gil",
+   "order": 3,
+   "role": "Programmer",
+   "photo": "915524133_899052023230377_3338762449844602443_n.jpg",
+   "excerpt": "He is responsible for transforming the system requirements and design into working software, building and testing each module until it runs as one system.",
+   "expertise": "Full-Stack Development: Builds the web system from the database to the screens.\nPHP & MySQL: Writes the server logic and the queries behind every feature.\nJavaScript: Makes the pages interactive and responsive.\nSystem Integration: Connects the modules so they work as one system.\nTesting & Debugging: Finds and fixes errors before the system is released.",
+   "skills": "Full-Stack Development, PHP & MySQL, JavaScript, System Integration, Testing & Debugging",
+   "education": "Present | Opol Community College | BS Information Technology\n2009–2013 | Millennium Christian Academy | Junior High School\n2003–2008 | Bulua Central School | Elementary",
+   "certs": "Certificate of Presentation | 5C Electrical Supply Integrated Business Management System with Inventory Control, Point of Sale, Bulk Order Processing, and Delivery Management | ITRC ONE: The 1st Information Technology Research Conference, Opol Community College | December 18, 2026 | @theme:cert-itrc-sumaria.jpg",
+   "about": "I am a motivated and hardworking BSIT student who enjoys learning new technologies and solving problems. I am a fast learner, detail-oriented, and work well both independently and as part of a team. I communicate clearly, handle responsibility with care, and always aim to finish my tasks on time and with good quality. I am eager to grow professionally and contribute my skills to an organization that values learning and teamwork."
+  },
+  {
+   "title": "Ihong, Jonalyn",
+   "order": 4,
+   "role": "Technical Writer",
+   "photo": "897756852_1572902494606172_5929473656314049103_n.jpg",
+   "excerpt": "She is responsible for preparing, organizing, and maintaining the technical and research documents of the team, from user manuals to reports and presentations.",
+   "expertise": "Technical Documentation: Writes the manuals and guides for each system.\nResearch Writing: Organizes related studies and the research paper.\nUser Manuals: Explains step by step how to use the system.\nEditing & Proofreading: Keeps every document clear, consistent and correct.\nReports & Presentations: Prepares the slides and reports for each defense.",
+   "skills": "Technical Documentation, Research Writing, User Manuals, Editing & Proofreading, Reports & Presentations",
+   "education": "Present | Opol Community College | BS Information Technology",
+   "certs": "Certificate of Presentation | 5C Electrical Supply Integrated Business Management System with Inventory Control, Point of Sale, Bulk Order Processing, and Delivery Management | ITRC ONE: The 1st Information Technology Research Conference, Opol Community College | December 18, 2026",
+   "about": "I am responsible for preparing, organizing, and maintaining our team's technical and research documents, from user manuals to reports and presentations. I make sure every document is clear, accurate, and complete, so the whole team and our users can rely on it."
+  }
+ ],
+ "projects": [
+  {
+   "title": "5C Electrical Business Management System",
+   "short": "5C Electrical",
+   "date": "2026-11-20 10:00:00",
+   "year": "2026",
+   "category": "Business system",
+   "excerpt": "One system for 5C Electrical: a web dashboard for owners, a POS tablet app for the counter and a delivery app for drivers, all sharing the same sales and stock data.",
+   "content": "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">The challenge</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>5C Electrical managed sales, stock, supplier deliveries and customer deliveries separately. We built one system so every sale at the counter, every item received and every delivery updates the same inventory and reports.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">What we built</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>A web dashboard for owners and staff, a point-of-sale app for the counter tablet, and a delivery app for drivers.</p>\n<!-- /wp:paragraph -->",
+   "poster": "5c-web-dashboard-poster.jpg",
+   "videos": {
+    "web": [
+     "5c-web-dashboard.mp4",
+     "Web dashboard: Owners track the monthly sales goal, sales trends, cost and profit, payment methods and stock levels in one place."
+    ],
+    "tablet": [
+     "5c-pos-app.mp4",
+     "POS tablet app: Cashiers ring up sales by tapping items, then take payment by cash, QR Ph or card. Stock updates the moment a sale is paid."
+    ],
+    "phone": [
+     "5c-delivery-app.mp4",
+     "Delivery phone app: Drivers follow the route to each stop, update the delivery status and capture a signature and photo as proof of delivery."
+    ]
+   },
+   "features": "Sales dashboard: Monthly revenue goal, actual net sales, remaining goal and projected month-end.\nSales and profit charts: Sales trend and cost, profit and sales comparison by day or month.\nPoint of sale: Tap-to-add items, VAT breakdown, and cash, QR Ph or card payments.\nInventory management: Products and variants with stock levels, low-stock and out-of-stock tracking.\nProduct details: Supplier, cost and selling price, markup, reorder level and full stock history.\nDelivery management: Routes, live status from pick-up to delivered, and proof of delivery.\nSuppliers and supply receiving: Purchase receiving that adds stock automatically.\nReports and audit logs: Sales returns, expenses, reports and a record of every change."
+  },
+  {
+   "title": "eVote Campus Election System",
+   "short": "eVote",
+   "date": "2026-11-19 10:00:00",
+   "year": "2026",
+   "category": "Election system",
+   "excerpt": "An admin console for the election committee and a mobile app where students vote once per position and receive a locked ballot receipt.",
+   "content": "<!-- wp:paragraph -->\n<p>The election committee manages candidates, watches turnout and live results, and finalizes the election from the console. Students sign in on their phones, vote once per position and receive a locked ballot receipt.</p>\n<!-- /wp:paragraph -->",
+   "poster": "evote-web-app-poster.jpg",
+   "videos": {
+    "web": [
+     "evote-web-app.mp4",
+     "Admin web console: The election committee manages candidates, watches turnout and live results, and finalizes the election."
+    ],
+    "phone": [
+     "evote-phone-app.mp4",
+     "Voter mobile app: Students sign in, vote once per position and receive a locked ballot receipt."
+    ]
+   },
+   "features": "Candidate management: Add positions and candidates for each election.\nLive turnout and results: Watch votes come in as students cast them.\nOne vote per position: Each student can vote only once for every position.\nBallot receipt: Voters receive a locked receipt of their ballot."
+  },
+  {
+   "title": "Barangay Bagocboc Management System",
+   "short": "BBMS",
+   "date": "2026-11-18 10:00:00",
+   "year": "2026",
+   "category": "Barangay platform",
+   "excerpt": "A three-tier digital platform that modernizes, unifies and secures local governance, administrative workflows and community health services in the barangay.",
+   "content": "<!-- wp:paragraph -->\n<p>A structured, three-tier digital platform designed to modernize, unify, and secure local governance, administrative workflows, and community health services within the barangay. The mobile app provides portability and smoothened accessibility for conducting household surveys, verifying resident profiles, and submitting certificate requests.</p>\n<!-- /wp:paragraph -->",
+   "poster": "bbms-web-app-poster.jpg",
+   "videos": {
+    "web": [
+     "bbms-web-app.mp4",
+     "Web system: Barangay staff manage residents, records, governance and community health services."
+    ],
+    "phone": [
+     "bbms-mobile-app.mp4",
+     "Mobile app: Household surveys, resident profile verification and certificate requests on the go."
+    ]
+   },
+   "features": "Household surveys: Conducted on the mobile app.\nResident profiles: Verified and kept in one place.\nCertificate requests: Submitted and tracked digitally.\nCommunity health services: Records the barangay health workers rely on."
+  },
+  {
+   "title": "LUMOS: Coastal Salinity and Larval Habitat Monitor",
+   "short": "LUMOS",
+   "date": "2026-11-17 10:00:00",
+   "year": "2026",
+   "category": "IoT monitor",
+   "excerpt": "An ESP32 sensor node that reads salinity, water temperature and pH along the coast and sends the readings to a web dashboard.",
+   "content": "<!-- wp:paragraph -->\n<p>LUMOS is an ESP32-based device for monitoring coastal water. It reads salinity (TDS/EC), water temperature and pH, and sends the readings to a web dashboard so the conditions for larval habitats can be checked at a glance.</p>\n<!-- /wp:paragraph -->",
+   "poster": "@theme:lumos-device-1.jpg",
+   "videos": {
+    "web": [
+     "@theme:lumos-dashboard.mp4",
+     "Web dashboard: Live salinity, temperature, pH and conductivity readings, the larval habitat risk, recorded sessions and locations, and readings you can export as CSV."
+    ]
+   },
+   "stack": "ESP32, Salinity / TDS / EC sensor, DS18B20, pH sensor, Web dashboard",
+   "features": "Salinity sensor: Measures TDS / EC in the water.\nWater temperature: Read by a DS18B20 probe.\npH sensor: Tracks how acidic or alkaline the water is.\nWeb dashboard: Shows the readings online.",
+   "photos": "@theme:lumos-device-1.jpg | The LUMOS sensor node. The OLED screen shows salinity, water temperature, pH and the habitat risk, with a status LED and buzzer.\n@theme:lumos-device-2.jpg | Inside the enclosure: the ESP32 board, relay module and sensor wiring on the breadboard."
+  },
+  {
+   "title": "Wonders of Opol",
+   "short": "Wonders of Opol",
+   "date": "2026-11-16 10:00:00",
+   "year": "2026",
+   "category": "Infomercial film",
+   "excerpt": "A short film about Opol, Misamis Oriental: its beaches, parks and history, and where to find them.",
+   "content": "<!-- wp:paragraph -->\n<p>A short film about Opol, Misamis Oriental: its beaches, Seven Seas Waterpark &amp; Resort, Kassandra's Hills Nature Park, the Old Ruined Church and more, with the history behind each place and where to find it.</p>\n<!-- /wp:paragraph -->",
+   "poster": "@theme:opol-poster.jpg",
+   "videos": {
+    "film": [
+     "wonders-of-opol.mp4",
+     "Infomercial film: A tour of Opol's beaches, parks and history, and where to find them."
+    ]
+   },
+   "film_label": "Infomercial film: A tour of Opol's beaches, parks and history, and where to find them.",
+   "features": "Seven Seas Waterpark & Resort\nKassandra's Hills Nature Park\nThe Old Ruined Church\nOpol's beaches at sunset"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+5C ELECTRICAL — PROJECT TEXT TO PASTE INTO WORDPRESS (Projects > Add New)
+Replace anything in [brackets]. Everything else matches what your recording shows.
+
+TITLE
+5C Electrical Business Management System
+
+EXCERPT  (Excerpt box — if you can't see it, open the ⋮ menu > Preferences > Panels > Excerpt)
+One system for 5C Electrical: a web dashboard for owners, a POS tablet app for the counter and a delivery app for drivers, all sharing the same sales and stock data.
+
+CONTENT  (main editor)
+The challenge
+5C Electrical managed sales, stock, supplier deliveries and customer deliveries separately. We built one system so every sale at the counter, every item received and every delivery updates the same inventory and reports.
+
+What we built
+A web dashboard for owners and staff, a point-of-sale app for the counter tablet, and a delivery app for drivers.
+
+[Optional: add a Gallery block with the four images in the "screenshots" folder.]
+
+PROJECT DETAILS BOX (below the editor)
+Year: 2026
+Category (right sidebar, Project Categories): Web system
+
+Web app video ........ upload 5c-web-dashboard.mp4, then "Choose from Media Library"
+Web app label ........ Web dashboard: Owners track the monthly sales goal, sales trends, cost and profit, payment methods and stock levels in one place.
+
+Tablet app video ..... upload 5c-pos-app.mp4
+Tablet app label ..... POS tablet app: Cashiers ring up sales by tapping items, then take payment by cash, QR Ph or card. Stock updates the moment a sale is paid.
+
+Phone app video ...... upload 5c-delivery-app.mp4
+Phone app label ...... Delivery phone app: Drivers follow the route to each stop, update the delivery status and capture a signature and photo as proof of delivery.
+
+Built with ........... [your real tech stack, e.g. PHP, Laravel, MySQL, JavaScript]
+
+Key features (one per line):
+Sales dashboard: Monthly revenue goal, actual net sales, remaining goal and projected month-end.
+Sales and profit charts: Sales trend and cost, profit and sales comparison by day or month.
+Point of sale: Tap-to-add items, VAT breakdown, and cash, QR Ph or card payments.
+Inventory management: Products and variants with stock levels, low-stock and out-of-stock tracking.
+Product details: Supplier, cost and selling price, markup, reorder level and full stock history.
+Delivery management: Routes, live status from pick-up to delivered, and proof of delivery.
+Suppliers and supply receiving: Purchase receiving that adds stock automatically.
+Reports and audit logs: Sales returns, expenses, reports and a record of every change.
+
+FEATURED IMAGE (right sidebar)
+5c-web-dashboard-poster.jpg  — used as the still frame before the video plays.
+
+NOTE
+The POS tablet and delivery phone screens are designs made to match the 5C web system's look.
+If your real POS or delivery apps look different, record them and swap in those videos.

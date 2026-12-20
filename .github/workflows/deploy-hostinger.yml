@@ -1,0 +1,37 @@
+name: Deploy theme to Hostinger
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'app/public/wp-content/themes/uncrown-portfolio/**'
+      - '.github/workflows/deploy-hostinger.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Check every PHP file for syntax errors
+        run: |
+          find app/public/wp-content/themes/uncrown-portfolio -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Upload the theme to Hostinger over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./app/public/wp-content/themes/uncrown-portfolio/
+          server-dir: ${{ secrets.FTP_THEME_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.DS_Store

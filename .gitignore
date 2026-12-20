@@ -1,0 +1,27 @@
+# Track only our theme and our original media. Never commit WordPress core, the database or passwords.
+/*
+!/.github/
+!/.gitignore
+!/README.md
+!/app/
+/app/*
+!/app/public/
+/app/public/*
+!/app/public/wp-content/
+/app/public/wp-content/*
+!/app/public/wp-content/themes/
+/app/public/wp-content/themes/*
+!/app/public/wp-content/themes/uncrown-portfolio/
+!/app/public/wp-content/uploads/
+# WordPress makes resized copies of every image; keep only the originals.
+/app/public/wp-content/uploads/**/*-[0-9]*x[0-9]*.jpg
+/app/public/wp-content/uploads/**/*-[0-9]*x[0-9]*.jpeg
+/app/public/wp-content/uploads/**/*-[0-9]*x[0-9]*.png
+/app/public/wp-content/uploads/**/*-[0-9]*x[0-9]*.webp
+wp-config.php
+*.sql
+*.sql.gz
+.env
+.private/
+.DS_Store
+Thumbs.db
