@@ -2,7 +2,7 @@
 /** Theme functions for Uncrown Portfolio. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CTP_VERSION', '1.35.0' );
+define( 'CTP_VERSION', '1.37.0' );
 
 function ctp_theme_setup() {
     load_theme_textdomain( 'uncrown-portfolio', get_template_directory() . '/languages' );

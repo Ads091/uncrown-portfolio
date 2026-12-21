@@ -1,7 +1,7 @@
 <?php
 /**
  * About page (slug "about-our-team"), also used by copies of it.
- * Shows anything added in the page editor (text, images), then the About us section and the team.
+ * Shows anything added in the page editor (text, images), then the About us section.
  */
 get_header();
 ?>
@@ -22,7 +22,5 @@ get_header();
   <?php endif; endwhile; ?>
 
   <?php get_template_part( 'template-parts/about-section' ); ?>
-
-  <?php get_template_part( 'template-parts/team-roster' ); ?>
 </main>
 <?php get_footer(); ?>

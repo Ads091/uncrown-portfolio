@@ -34,14 +34,14 @@ $steps = count( $chapters ) + 1;
         <h1 class="story-title"><?php echo ctp_split_masked( ctp_get_option( 'ctp_hero_title', 'Earn every crown.' ) ); // phpcs:ignore ?></h1>
         <p class="story-desc"><?php echo esc_html( ctp_get_option( 'ctp_hero_description', 'We are Uncrown, a team that treats every title as something to earn. Meet the people, see the process and explore the work.' ) ); ?></p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#team" data-magnetic><span><?php esc_html_e( 'Meet the team', 'uncrown-portfolio' ); ?></span><span class="button-icon" aria-hidden="true">↓</span></a>
-          <a class="button button-ghost" href="#work" data-magnetic><span><?php esc_html_e( 'View our work', 'uncrown-portfolio' ); ?></span></a>
+          <a class="button button-primary" href="<?php echo esc_url( ctp_home_anchor( '#team' ) ); ?>" data-magnetic><span><?php esc_html_e( 'Meet the team', 'uncrown-portfolio' ); ?></span><span class="button-icon" aria-hidden="true">↓</span></a>
+          <a class="button button-ghost" href="<?php echo esc_url( ctp_home_anchor( '#work' ) ); ?>" data-magnetic><span><?php esc_html_e( 'View our work', 'uncrown-portfolio' ); ?></span></a>
         </div>
         <?php echo ctp_social_links_html( 'story-social' ); // phpcs:ignore -- escaped in helper ?>
       </div>
     </div>
 
-    <a class="story-cue" href="#readout" data-story-cue><span class="scroll-cue-line" aria-hidden="true"></span><?php esc_html_e( 'Scroll to explore', 'uncrown-portfolio' ); ?></a>
+    <a class="story-cue" href="<?php echo esc_url( ctp_home_anchor( '#readout' ) ); ?>" data-story-cue><span class="scroll-cue-line" aria-hidden="true"></span><?php esc_html_e( 'Scroll to explore', 'uncrown-portfolio' ); ?></a>
     <button type="button" class="story-play" data-story-play aria-pressed="false" data-label-play="<?php esc_attr_e( 'Play intro', 'uncrown-portfolio' ); ?>" data-label-pause="<?php esc_attr_e( 'Pause', 'uncrown-portfolio' ); ?>" data-label-replay="<?php esc_attr_e( 'Replay intro', 'uncrown-portfolio' ); ?>" hidden><span class="story-play-icon" aria-hidden="true"></span><span data-play-label><?php esc_html_e( 'Play intro', 'uncrown-portfolio' ); ?></span></button>
     <a class="story-skip" href="#home" data-story-skip><?php esc_html_e( 'Skip intro', 'uncrown-portfolio' ); ?> <span aria-hidden="true">↓</span></a>
   </div>
