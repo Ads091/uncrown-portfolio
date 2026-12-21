@@ -13,16 +13,21 @@
 
   /* ---------- Theme ---------- */
   var themeButton = document.querySelector('[data-theme-toggle]');
+  var xmasOn = root.getAttribute('data-xmas') === '1';
+  var themeOrder = xmasOn ? ['dark', 'light', 'christmas'] : ['dark', 'light'];
+  var themeNames = { dark: 'dark mode', light: 'light mode', christmas: 'Christmas mode' };
+  function nextTheme(t) { var i = themeOrder.indexOf(t); return themeOrder[(i + 1) % themeOrder.length]; }
   function applyTheme(theme) {
-    var t = theme === 'light' ? 'light' : 'dark';
+    var t = themeOrder.indexOf(theme) > -1 ? theme : 'dark';
     root.setAttribute('data-theme', t);
-    if (themeButton) themeButton.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    if (themeButton) themeButton.setAttribute('aria-label', 'Switch to ' + themeNames[nextTheme(t)]);
     document.dispatchEvent(new CustomEvent('og:theme'));
   }
   applyTheme(root.getAttribute('data-theme'));
   if (themeButton) {
+    if (xmasOn) themeButton.setAttribute('title', 'Dark / light / Christmas mode');
     themeButton.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      var next = nextTheme(root.getAttribute('data-theme'));
       applyTheme(next);
       try { window.localStorage.setItem('ctp-theme', next); } catch (e) { /* storage unavailable */ }
     });

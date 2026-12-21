@@ -4,7 +4,7 @@
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{var t=localStorage.getItem("ctp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script>try{var x=<?php echo ctp_xmas_enabled() ? 'true' : 'false'; ?>;if(x)document.documentElement.setAttribute("data-xmas","1");var t=localStorage.getItem("ctp-theme");if(t==="light"||t==="dark"||(x&&t==="christmas"))document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

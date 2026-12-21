@@ -2,7 +2,7 @@
 /** Theme functions for Uncrown Portfolio. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CTP_VERSION', '1.31.1' );
+define( 'CTP_VERSION', '1.32.1' );
 
 function ctp_theme_setup() {
     load_theme_textdomain( 'uncrown-portfolio', get_template_directory() . '/languages' );
@@ -18,11 +18,19 @@ function ctp_theme_setup() {
 }
 add_action( 'after_setup_theme', 'ctp_theme_setup' );
 
+/** Whether the Christmas look is offered in the mode button. */
+function ctp_xmas_enabled() {
+    return (bool) get_theme_mod( 'ctp_xmas', true );
+}
+
 function ctp_enqueue_assets() {
     wp_enqueue_style( 'ctp-fonts', 'https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300..700&display=swap', array(), null );
     wp_enqueue_style( 'ctp-style', get_stylesheet_uri(), array( 'ctp-fonts' ), CTP_VERSION );
     wp_enqueue_script( 'ctp-scenes', get_template_directory_uri() . '/assets/js/scenes.js', array(), CTP_VERSION, true );
     wp_enqueue_script( 'ctp-main', get_template_directory_uri() . '/assets/js/main.js', array( 'ctp-scenes' ), CTP_VERSION, true );
+    if ( ctp_xmas_enabled() ) {
+        wp_enqueue_script( 'ctp-christmas', get_template_directory_uri() . '/assets/js/christmas.js', array( 'ctp-main' ), CTP_VERSION, true );
+    }
     if ( is_front_page() && 'flythrough' === ctp_work_style() ) {
         wp_enqueue_script( 'ctp-flythrough', get_template_directory_uri() . '/assets/js/flythrough.js', array(), CTP_VERSION, true );
     }
@@ -223,6 +231,13 @@ function ctp_customize_register( $wp_customize ) {
         'section' => 'ctp_homepage',
         'type' => 'number',
         'input_attrs' => array( 'min' => 2, 'max' => 10, 'step' => 0.5 ),
+    ) );
+    $wp_customize->add_setting( 'ctp_xmas', array( 'default' => true, 'sanitize_callback' => 'wp_validate_boolean' ) );
+    $wp_customize->add_control( 'ctp_xmas', array(
+        'label' => __( 'Christmas mode', 'uncrown-portfolio' ),
+        'description' => __( 'Adds a third look to the mode button (Dark → Light → Christmas): falling snow, Christmas lights, a Santa hat on the logo and a holiday greeting. Untick it after the holidays.', 'uncrown-portfolio' ),
+        'section' => 'ctp_homepage',
+        'type' => 'checkbox',
     ) );
     $wp_customize->add_setting( 'ctp_intro_play', array( 'default' => 'session', 'sanitize_callback' => 'ctp_sanitize_intro_play' ) );
     $wp_customize->add_control( 'ctp_intro_play', array(
@@ -677,8 +692,12 @@ function ctp_handle_contact_submission() {
         $subject,
         $message
     );
-    $sent = wp_mail( $recipient, '[Portfolio Contact] ' . $subject, $body, array( 'Reply-To: ' . $email ) );
-    ctp_contact_redirect( $sent ? 'sent' : 'error' );
+    // Save to wp-admin → Messages first, so the message is kept even if the email fails.
+    $saved = ctp_save_message( array( 'name' => $name, 'email' => $email, 'subject' => $subject, 'message' => $message, 'to' => $member_name, 'to_email' => $recipient ) );
+    $headers = array( 'Reply-To: ' . $name . ' <' . $email . '>' );
+    $sent = wp_mail( $recipient, '[Portfolio Contact] ' . $subject, $body, $headers );
+    if ( $saved ) { update_post_meta( $saved, '_ctp_msg_sent', $sent ? '1' : '0' ); }
+    ctp_contact_redirect( ( $sent || $saved ) ? 'sent' : 'error' );
 }
 add_action( 'admin_post_nopriv_ctp_submit_contact', 'ctp_handle_contact_submission' );
 add_action( 'admin_post_ctp_submit_contact', 'ctp_handle_contact_submission' );
@@ -1431,6 +1450,7 @@ function ctp_member_certs( $id ) {
 }
 
 require_once get_template_directory() . '/inc/restore.php';
+require_once get_template_directory() . '/inc/messages.php';
 
 
 /* ---------- Team card: everything under the name as one paragraph ---------- */
