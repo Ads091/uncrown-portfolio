@@ -10,6 +10,7 @@ function ctp_page_layouts() {
     return array(
         'ctp-layout-home'    => __( 'Homepage layout', 'uncrown-portfolio' ),
         'ctp-layout-contact' => __( 'Contact page layout', 'uncrown-portfolio' ),
+        'ctp-layout-about'   => __( 'About page layout', 'uncrown-portfolio' ),
     );
 }
 
@@ -29,6 +30,7 @@ function ctp_page_layout( $page_id = 0 ) {
     for ( $i = 0; $original && $i < 5; $i++ ) {
         if ( $original === (int) get_option( 'page_on_front' ) ) { return 'ctp-layout-home'; }
         if ( 'contact' === get_post_field( 'post_name', $original ) ) { return 'ctp-layout-contact'; }
+        if ( 'about-our-team' === get_post_field( 'post_name', $original ) ) { return 'ctp-layout-about'; }
         $original = (int) get_post_meta( $original, '_dp_original', true );
     }
     return '';
@@ -44,13 +46,14 @@ function ctp_use_page_layout( $template ) {
     $layout = ctp_page_layout();
     if ( 'ctp-layout-home' === $layout ) { return get_template_directory() . '/front-page.php'; }
     if ( 'ctp-layout-contact' === $layout ) { return get_template_directory() . '/page-contact.php'; }
+    if ( 'ctp-layout-about' === $layout ) { return get_template_directory() . '/page-about-our-team.php'; }
     return $template;
 }
 add_filter( 'template_include', 'ctp_use_page_layout', 20 );
 
 /** Keep these copies out of search engines so the site is not listed twice. */
 function ctp_layout_copy_noindex() {
-    if ( is_page() && ! is_front_page() && ctp_page_layout() && 'contact' !== get_post_field( 'post_name', get_queried_object_id() ) ) {
+    if ( is_page() && ! is_front_page() && ctp_page_layout() && ! in_array( get_post_field( 'post_name', get_queried_object_id() ), array( 'contact', 'about-our-team' ), true ) ) {
         echo '<meta name="robots" content="noindex, follow">' . "\n";
     }
 }
