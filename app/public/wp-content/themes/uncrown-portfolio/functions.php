@@ -2,7 +2,7 @@
 /** Theme functions for Uncrown Portfolio. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CTP_VERSION', '1.32.1' );
+define( 'CTP_VERSION', '1.34.0' );
 
 function ctp_theme_setup() {
     load_theme_textdomain( 'uncrown-portfolio', get_template_directory() . '/languages' );
@@ -31,7 +31,7 @@ function ctp_enqueue_assets() {
     if ( ctp_xmas_enabled() ) {
         wp_enqueue_script( 'ctp-christmas', get_template_directory_uri() . '/assets/js/christmas.js', array( 'ctp-main' ), CTP_VERSION, true );
     }
-    if ( is_front_page() && 'flythrough' === ctp_work_style() ) {
+    if ( ctp_is_home_layout() && 'flythrough' === ctp_work_style() ) {
         wp_enqueue_script( 'ctp-flythrough', get_template_directory_uri() . '/assets/js/flythrough.js', array(), CTP_VERSION, true );
     }
 }
@@ -1451,6 +1451,8 @@ function ctp_member_certs( $id ) {
 
 require_once get_template_directory() . '/inc/restore.php';
 require_once get_template_directory() . '/inc/messages.php';
+require_once get_template_directory() . '/inc/cv-pdf.php';
+require_once get_template_directory() . '/inc/page-layouts.php';
 
 
 /* ---------- Team card: everything under the name as one paragraph ---------- */

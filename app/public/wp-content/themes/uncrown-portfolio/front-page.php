@@ -112,7 +112,6 @@ $steps = array(
             </article>
           <?php endwhile; wp_reset_postdata(); ?>
         </div>
-        <?php get_template_part( 'template-parts/team-expertise' ); ?>
         <?php get_template_part( 'template-parts/team-skills' ); ?>
       <?php else : ?>
         <div class="empty-state" data-reveal><h3><?php esc_html_e( 'No members published yet.', 'uncrown-portfolio' ); ?></h3><p><?php esc_html_e( 'Add people under Team Members in your WordPress dashboard and they will appear here.', 'uncrown-portfolio' ); ?></p></div>

@@ -1097,13 +1097,3 @@
   }());
 }());
 
-/* CV sheet: "Download CV (PDF)" opens the print dialog, where visitors choose Save as PDF. */
-(function () {
-  var btns = document.querySelectorAll('[data-cv-print]');
-  Array.prototype.forEach.call(btns, function (b) {
-    b.addEventListener('click', function () {
-      document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
-      window.print();
-    });
-  });
-}());

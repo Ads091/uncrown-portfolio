@@ -2,7 +2,7 @@
 Theme Name: Uncrown Portfolio
 Theme URI: https://example.com/uncrown-portfolio
 Description: A black-and-gold cinematic portfolio theme for team Uncrown: a scroll-driven intro drawn live in the browser (gold dust, orbit rings, crown peaks), member profiles, a process timeline, a sideways-scrolling work gallery, filterable projects and private contact routing.
-Version: 1.32.1
+Version: 1.34.0
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -2503,7 +2503,8 @@ html[data-theme="light"] .cv-exp-icon { color: #c27c00; background: #fff8e6; bor
 @media print {
   @page { size: A4; margin: 12mm; }
   html, body { background: #fff !important; color: #1d1810 !important; }
-  html { --fg: #1d1810; --fg-2: #3b3428; --muted: #6a6253; --line: #e6dcc2; --line-hi: #e6dcc2; --signal: #b06f00; --surface-hi: #f6efdc; }
+  html, :root, html[data-theme] { --fg: #1d1810 !important; --fg-2: #3b3428 !important; --muted: #6a6253 !important; --line: #e6dcc2 !important; --line-hi: #e6dcc2 !important; --signal: #b06f00 !important; --surface-hi: #f6efdc !important; }
+  .xm-greet, .xm-snow { display: none !important; }
   .site-header, .site-footer, .scroll-progress, .uc-intro, .back-link, .p2-actions, .p2-pager, .cv-download, .p2-id, .p2-corner, .p2-facts, .skip-link, [class*="cursor"], .nav-cta { display: none !important; }
   .has-reveal [data-reveal] { opacity: 1 !important; translate: none !important; transform: none !important; }
   * { animation: none !important; transition: none !important; box-shadow: none !important; text-shadow: none !important; }

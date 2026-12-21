@@ -69,7 +69,7 @@
         <div class="cv-sheet" data-reveal>
           <header class="cv-head">
             <p class="cv-head-title"><span><?php esc_html_e( 'Curriculum Vitae', 'uncrown-portfolio' ); ?></span><em><?php echo esc_html( ctp_member_full_name( get_the_title() ) ); ?><?php echo $role ? ' · ' . esc_html( $role ) : ''; ?></em></p>
-            <button type="button" class="cv-download" data-cv-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM4 18h16v2H4z"/></svg><?php esc_html_e( 'Download CV (PDF)', 'uncrown-portfolio' ); ?></button>
+            <a class="cv-download" href="<?php echo esc_url( add_query_arg( 'cv', 'pdf', get_permalink( $mid ) ) ); ?>" download="<?php echo esc_attr( sanitize_file_name( ctp_member_full_name( get_the_title() ) . '-CV.pdf' ) ); ?>" rel="nofollow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM4 18h16v2H4z"/></svg><?php esc_html_e( 'Download CV (PDF)', 'uncrown-portfolio' ); ?></a>
           </header>
           <div class="cv-cols<?php echo $has_side ? '' : ' is-single'; ?>">
             <div class="cv-main">

@@ -27,10 +27,10 @@
           wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => '', 'fallback_cb' => false ) );
       } else {
           $links = array(
-              array( is_front_page() ? '#home' : home_url( '/#home' ), __( 'Home', 'uncrown-portfolio' ), 'nav-home' ),
-              array( home_url( '/#team' ), __( 'Team', 'uncrown-portfolio' ), '' ),
-              array( home_url( '/#about' ), __( 'About us', 'uncrown-portfolio' ), '' ),
-              array( home_url( '/#work' ), __( 'Work', 'uncrown-portfolio' ), '' ),
+              array( ctp_is_home_layout() ? '#home' : home_url( '/#home' ), __( 'Home', 'uncrown-portfolio' ), 'nav-home' ),
+              array( ctp_is_home_layout() ? '#team' : home_url( '/#team' ), __( 'Team', 'uncrown-portfolio' ), '' ),
+              array( ctp_is_home_layout() ? '#about' : home_url( '/#about' ), __( 'About us', 'uncrown-portfolio' ), '' ),
+              array( ctp_is_home_layout() ? '#work' : home_url( '/#work' ), __( 'Work', 'uncrown-portfolio' ), '' ),
               array( ctp_get_contact_page_url(), __( 'Message us', 'uncrown-portfolio' ), 'nav-cta' ),
           );
           echo '<ul>';
