@@ -10,7 +10,7 @@ on:
 
 concurrency:
   group: deploy-hostinger
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -23,15 +23,40 @@ jobs:
         run: |
           find app/public/wp-content/themes/uncrown-portfolio -name '*.php' -print0 | xargs -0 -n1 php -l
 
-      - name: Upload the theme to Hostinger over FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./app/public/wp-content/themes/uncrown-portfolio/
-          server-dir: ${{ secrets.FTP_THEME_DIR }}
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.DS_Store
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # lftp reconnects and resumes by itself when shared hosting drops the FTP connection.
+      # The whole upload is also tried up to three times.
+      - name: Upload the theme to Hostinger
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_THEME_DIR: ${{ secrets.FTP_THEME_DIR }}
+        run: |
+          SERVER="${FTP_SERVER#ftp://}"
+          SERVER="${SERVER%/}"
+          for TRY in 1 2 3; do
+            echo "Upload try $TRY"
+            if lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$SERVER" -e "
+              set ftp:ssl-allow true;
+              set ssl:verify-certificate no;
+              set ftp:passive-mode true;
+              set net:timeout 30;
+              set net:max-retries 6;
+              set net:reconnect-interval-base 10;
+              set net:reconnect-interval-multiplier 1.5;
+              set net:persist-retries 3;
+              mkdir -p -f \"$FTP_THEME_DIR\";
+              mirror --reverse --verbose=1 --parallel=2 --exclude-glob .git* --exclude-glob .DS_Store ./app/public/wp-content/themes/uncrown-portfolio/ \"$FTP_THEME_DIR\";
+              bye
+            "; then
+              echo "Upload finished."
+              exit 0
+            fi
+            echo "Connection dropped, waiting before the next try..."
+            sleep $((TRY * 20))
+          done
+          echo "The upload failed three times. Check the FTP secrets and try again later."
+          exit 1
