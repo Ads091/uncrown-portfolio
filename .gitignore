@@ -25,3 +25,5 @@ wp-config.php
 .private/
 .DS_Store
 Thumbs.db
+
+!/members/
