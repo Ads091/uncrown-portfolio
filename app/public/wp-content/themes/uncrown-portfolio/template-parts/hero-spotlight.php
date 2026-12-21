@@ -27,7 +27,7 @@ $positions = array( 'tl', 'tr', 'r', 'bl' );
         <p class="spot-text"><?php echo esc_html( ctp_get_option( 'ctp_hero_description', 'We are Uncrown, a team that treats every title as something to earn. Meet the people, see the process and explore the work.' ) ); ?></p>
         <div class="spot-actions">
           <a class="spot-pill" href="#team"><?php esc_html_e( 'Meet the team', 'uncrown-portfolio' ); ?><span class="spot-pill-arrow" aria-hidden="true">→</span></a>
-          <a class="spot-link" href="#work"><?php esc_html_e( 'View our work', 'uncrown-portfolio' ); ?></a>
+          <a class="spot-link" href="#work"><?php esc_html_e( 'See our projects', 'uncrown-portfolio' ); ?></a>
           <?php if ( 'off' !== ctp_intro_play_mode() ) : ?><button type="button" class="spot-play" data-intro-play><span class="spot-play-icon" aria-hidden="true"></span><?php esc_html_e( 'Play intro', 'uncrown-portfolio' ); ?></button><?php endif; ?>
         </div>
         <dl class="spot-stats">
