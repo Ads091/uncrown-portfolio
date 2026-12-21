@@ -26,8 +26,8 @@ $positions = array( 'tl', 'tr', 'r', 'bl' );
         <h1 class="spot-title"><?php echo ctp_hero_title_html( ctp_get_option( 'ctp_hero_title', 'Earn every crown.' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in helper. ?></h1>
         <p class="spot-text"><?php echo esc_html( ctp_get_option( 'ctp_hero_description', 'We are Uncrown, a team that treats every title as something to earn. Meet the people, see the process and explore the work.' ) ); ?></p>
         <div class="spot-actions">
-          <a class="spot-pill" href="#team"><?php esc_html_e( 'Meet the team', 'uncrown-portfolio' ); ?><span class="spot-pill-arrow" aria-hidden="true">→</span></a>
-          <a class="spot-link" href="#work"><?php esc_html_e( 'See our projects', 'uncrown-portfolio' ); ?></a>
+          <a class="spot-pill" href="<?php echo esc_url( ctp_home_anchor( '#team' ) ); ?>"><?php esc_html_e( 'Meet the team', 'uncrown-portfolio' ); ?><span class="spot-pill-arrow" aria-hidden="true">→</span></a>
+          <a class="spot-link" href="<?php echo esc_url( ctp_home_anchor( '#work' ) ); ?>"><?php esc_html_e( 'See our projects', 'uncrown-portfolio' ); ?></a>
           <?php if ( 'off' !== ctp_intro_play_mode() ) : ?><button type="button" class="spot-play" data-intro-play><span class="spot-play-icon" aria-hidden="true"></span><?php esc_html_e( 'Play intro', 'uncrown-portfolio' ); ?></button><?php endif; ?>
         </div>
         <dl class="spot-stats">
@@ -68,6 +68,6 @@ $positions = array( 'tl', 'tr', 'r', 'bl' );
     </div>
 
     <div class="spot-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
-    <a class="spot-scroll" href="#team"><span><?php esc_html_e( 'Scroll to explore', 'uncrown-portfolio' ); ?></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    <a class="spot-scroll" href="<?php echo esc_url( ctp_home_anchor( '#team' ) ); ?>"><span><?php esc_html_e( 'Scroll to explore', 'uncrown-portfolio' ); ?></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
 </section>
